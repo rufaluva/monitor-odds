@@ -39,8 +39,8 @@ MEMORIA_RECENTE = 30 * 60     # reinício rápido (<30 min) não "esquece" o que
 PORTA_PAINEL = 8787
 FUSO = timezone(timedelta(hours=-3))   # horário de Brasília
 
-VARREDURA_S = 30              # Velvet: cada jogo é relido, no mínimo, a cada ~30 s
-PARALELO = 2                  # Velvet: quantos jogos lê ao mesmo tempo
+VARREDURA_S = 60              # Velvet: cada jogo é relido, no mínimo, a cada ~30 s
+PARALELO = 1                  # Velvet: quantos jogos lê ao mesmo tempo
 
 CONTADOR_URL = "https://sb2commongateway-altenar2.biahosted.com/api/BoostedBets/GetCountsByIntegration"
 
