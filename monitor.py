@@ -70,24 +70,6 @@ CASAS = [
         "contador_url": CONTADOR_URL,
         "link_jogo": "https://99play.io/sports#/sport/{sport}/event/{id}",
     },
-    {
-        "nome": "BR365",
-        "tipo": "velvet",
-        "site": "https://br365.io/sports",
-        "api": "/sports-native-api/api/v2",
-        "integracao": "24games2",
-        "contador_url": CONTADOR_URL,
-        "link_jogo": "https://br365.io/sports#/sport/{sport}/event/{id}",
-    },
-    {
-        "nome": "Betou",
-        "tipo": "velvet",
-        "site": "https://betou.fun/sports",
-        "api": "/sports-native-api/api/v2",      # a Betou não usa o parâmetro integration
-        "contador_url": CONTADOR_URL,
-        "integracao_contador": "apuesterapido5",
-        "link_jogo": "https://betou.fun/sports#/sport/{sport}/event/{id}",
-    },
 ]
 
 ESPORTES = {"soccer": "Futebol", "basketball": "Basquete", "american_football": "Futebol americano",
