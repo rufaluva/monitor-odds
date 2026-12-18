@@ -1342,13 +1342,13 @@ class Painel(BaseHTTPRequestHandler):
 
 
 def iniciar_painel():
-     try:
+    try:
         porta = int(os.environ.get("PORT", PORTA_PAINEL))
         servidor = ThreadingHTTPServer(("0.0.0.0", porta), Painel)
-
     except OSError:
         log(f"Aviso: a porta {PORTA_PAINEL} está ocupada (outro Radar aberto?). Painel desligado.")
         return
+
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     log(f"Painel: http://localhost:{PORTA_PAINEL}")
 
