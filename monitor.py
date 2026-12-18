@@ -23,6 +23,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+os.environ["PLAYWRIGHT_BROWSERS_PATH"] = "0"
 
 PASTA = Path(__file__).resolve().parent
 DADOS = PASTA / "dados"
@@ -1341,8 +1342,10 @@ class Painel(BaseHTTPRequestHandler):
 
 
 def iniciar_painel():
-    try:
-        servidor = ThreadingHTTPServer(("127.0.0.1", PORTA_PAINEL), Painel)
+     try:
+        porta = int(os.environ.get("PORT", PORTA_PAINEL))
+        servidor = ThreadingHTTPServer(("0.0.0.0", porta), Painel)
+
     except OSError:
         log(f"Aviso: a porta {PORTA_PAINEL} está ocupada (outro Radar aberto?). Painel desligado.")
         return
