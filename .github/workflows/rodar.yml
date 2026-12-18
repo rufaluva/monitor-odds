@@ -1,0 +1,32 @@
+name: Monitor Super Odds 24h
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 */5 * * *'
+
+jobs:
+  executar-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 310
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Playwright e Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Rodar Monitor de Odds
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: timeout 18000 python monitor.py || true
