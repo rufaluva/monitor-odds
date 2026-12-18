@@ -1464,7 +1464,7 @@ def main():
     except Exception:
         pass
     DADOS.mkdir(parents=True, exist_ok=True)
-     cfg = carregar_json(ARQ_CONFIG, None)
+    cfg = carregar_json(ARQ_CONFIG, None)
     if os.environ.get("TELEGRAM_TOKEN"):
         cfg = cfg or {}
         cfg["token"] = os.environ["TELEGRAM_TOKEN"]
