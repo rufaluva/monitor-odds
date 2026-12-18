@@ -40,7 +40,7 @@ PORTA_PAINEL = 8787
 FUSO = timezone(timedelta(hours=-3))   # horário de Brasília
 
 VARREDURA_S = 60              # Velvet: cada jogo é relido, no mínimo, a cada ~30 s
-PARALELO = 1                  # Velvet: quantos jogos lê ao mesmo tempo
+PARALELO = 4                  # Velvet: quantos jogos lê ao mesmo tempo
 
 CONTADOR_URL = "https://sb2commongateway-altenar2.biahosted.com/api/BoostedBets/GetCountsByIntegration"
 
@@ -1464,8 +1464,14 @@ def main():
     except Exception:
         pass
     DADOS.mkdir(parents=True, exist_ok=True)
-    cfg = carregar_json(ARQ_CONFIG, None)
+     cfg = carregar_json(ARQ_CONFIG, None)
+    if os.environ.get("TELEGRAM_TOKEN"):
+        cfg = cfg or {}
+        cfg["token"] = os.environ["TELEGRAM_TOKEN"]
+    if os.environ.get("TELEGRAM_CHAT_ID"):
+        cfg["chat_id"] = int(os.environ["TELEGRAM_CHAT_ID"])
     if not cfg or not cfg.get("token") or not cfg.get("chat_id"):
+
         cfg = configurar()
 
     if "--teste" in sys.argv:
