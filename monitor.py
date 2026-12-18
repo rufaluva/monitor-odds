@@ -40,7 +40,7 @@ PORTA_PAINEL = 8787
 FUSO = timezone(timedelta(hours=-3))   # horário de Brasília
 
 VARREDURA_S = 30              # Velvet: cada jogo é relido, no mínimo, a cada ~30 s
-PARALELO = 6                  # Velvet: quantos jogos lê ao mesmo tempo
+PARALELO = 2                  # Velvet: quantos jogos lê ao mesmo tempo
 
 CONTADOR_URL = "https://sb2commongateway-altenar2.biahosted.com/api/BoostedBets/GetCountsByIntegration"
 
@@ -1413,7 +1413,11 @@ def ciclo_casa(cfg, estado, casa, pagina_web):
 def sessao(cfg, estado):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        navegador = p.chromium.launch(headless=not cfg.get("navegador_visivel", False))
+            navegador = p.chromium.launch(
+        headless=not cfg.get("navegador_visivel", False),
+        args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--js-flags=--max-old-space-size=256"]
+    )
+
         try:
             contexto = navegador.new_context(locale="pt-BR", viewport={"width": 1280, "height": 800})
             paginas, falhas = {}, {}
