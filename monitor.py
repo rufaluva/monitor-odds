@@ -1395,11 +1395,11 @@ def ciclo_casa(cfg, estado, casa, pagina_web):
 def sessao(cfg, estado):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-    navegador = p.chromium.launch(
-        headless=not cfg.get("navegador_visivel", False),
-        args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--js-flags=--max-old-space-size=256"]
-    )
-    try:
+        navegador = p.chromium.launch(
+            headless=not cfg.get("navegador_visivel", False),
+            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--js-flags=--max-old-space-size=256"]
+        )
+        try:
             contexto = navegador.new_context(locale="pt-BR", viewport={"width": 1280, "height": 800})
             paginas, falhas = {}, {}
             for casa in CASAS:
