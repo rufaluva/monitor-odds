@@ -23,7 +23,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-os.environ["PLAYWRIGHT_BROWSERS_PATH"] = "0"
 
 PASTA = Path(__file__).resolve().parent
 DADOS = PASTA / "dados"
